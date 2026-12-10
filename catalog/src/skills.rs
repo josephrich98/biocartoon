@@ -14,7 +14,7 @@ pub const SKILLS: &[(&str, &str)] = &[
 /// A file left in each installed skill, so a later install or uninstall knows it put it there.
 const MARKER: &str = ".installed-by-biocartoon";
 
-/// The skills folder of `agent` (`claude` or `codex`), or `dest` when given.
+/// The skills folder of `agent` (`claude`, `codex` or `antigravity`), or `dest` when given.
 pub fn target_dir(agent: &str, dest: Option<&str>) -> Result<PathBuf, String> {
     if let Some(d) = dest {
         return Ok(PathBuf::from(d));
@@ -23,7 +23,8 @@ pub fn target_dir(agent: &str, dest: Option<&str>) -> Result<PathBuf, String> {
     match agent {
         "claude" | "claude-code" => Ok(home.join(".claude").join("skills")),
         "codex" => Ok(home.join(".codex").join("skills")),
-        other => Err(format!("unknown agent {other:?}: claude or codex (or --dest DIR for any other)")),
+        "antigravity" | "agy" => Ok(home.join(".gemini").join("config").join("skills")),
+        other => Err(format!("unknown agent {other:?}: claude, codex or antigravity (or --dest DIR for any other)")),
     }
 }
 
@@ -89,5 +90,18 @@ mod tests {
         assert_eq!(uninstall(&dir).unwrap().len(), SKILLS.len());
         assert!(!dir.join("biocartoon-find-icons").exists());
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn resolves_agent_skill_dirs() {
+        assert_eq!(target_dir("unknown", Some("/tmp/custom-skills")).unwrap(), PathBuf::from("/tmp/custom-skills"));
+        if let Some(home) = dirs::home_dir() {
+            assert_eq!(target_dir("claude", None).unwrap(), home.join(".claude").join("skills"));
+            assert_eq!(target_dir("claude-code", None).unwrap(), home.join(".claude").join("skills"));
+            assert_eq!(target_dir("codex", None).unwrap(), home.join(".codex").join("skills"));
+            assert_eq!(target_dir("antigravity", None).unwrap(), home.join(".gemini").join("config").join("skills"));
+            assert_eq!(target_dir("agy", None).unwrap(), home.join(".gemini").join("config").join("skills"));
+            assert!(target_dir("unknown", None).unwrap_err().contains("antigravity"));
+        }
     }
 }

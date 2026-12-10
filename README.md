@@ -14,7 +14,7 @@ Web application: [app.biocartoon.com](https://app.biocartoon.com)
 
 Install Desktop application: [www.biocartoon.com/download](https://www.biocartoon.com/download)
 
-AI assistants (ChatGPT, Claude, Codex, ...): connect the MCP server `https://mcp.biocartoon.com/mcp`, see [AI assistants](#ai-assistants)
+AI assistants (ChatGPT, Claude, Codex, Antigravity, ...): connect the MCP server `https://mcp.biocartoon.com/mcp`, see [AI assistants](#ai-assistants)
 
 ## Resources:
 
@@ -171,11 +171,30 @@ codex plugin add biocartoon@biocartoon
 Without the plugin: `codex mcp add biocartoon --url https://mcp.biocartoon.com/mcp`, or
 `codex mcp add biocartoon -- biocartoon mcp` to run the server locally.
 
+**Antigravity** (Antigravity App, CLI and IDE): install the plugin, which includes the skills and
+hosted MCP connection (with the interactive gallery inline in the Antigravity App):
+
+```bash
+agy plugin install https://github.com/josephrich98/biocartoon
+```
+
+Without the plugin, add the hosted server directly, or run it on your own computer:
+
+```bash
+agy mcp add biocartoon https://mcp.biocartoon.com/mcp
+# or
+pip install biocartoon
+agy mcp add biocartoon -- biocartoon mcp
+```
+
+Without the plugin, `biocartoon install-skills --agent antigravity` installs the skills into
+`~/.gemini/config/skills`.
+
 **Any other agent or MCP client**:
 - Remote clients: use the URL above.
 - Local clients: run `biocartoon mcp` (stdio).
 - Skills: `biocartoon install-skills --dest DIR` copies them into DIR, or
-  `biocartoon install-skills --agent codex` installs them for Codex.
+  `biocartoon install-skills --agent codex` / `--agent antigravity` installs them for Codex or Antigravity.
 
 Then ask, for example:
 
@@ -234,7 +253,8 @@ To run the HTTP server yourself:
 
 ### Plugin development and deployment
 
-The repo's Codex/Claude compatibility manifests use `.mcp.json`. Portable packages use
+The repo's Codex/Claude compatibility manifests use `.mcp.json`, Antigravity uses
+`.antigravity-plugin/plugin.json` and `mcp_config.json`, and portable packages use
 `mcp.json` with the same endpoint. The skill sources remain in `catalog/skills/` so the CLI
 can embed them. Build a portable private package containing both the skills and connection:
 
@@ -243,6 +263,8 @@ python3 scripts/package_plugin.py
 # dist/biocartoon-VERSION.zip (the ChatGPT/Codex plugin, no account upload or publication)
 python3 scripts/package_claude_plugin.py
 # dist/biocartoon-claude-VERSION.zip (the Claude plugin) and dist/claude-skills/NAME.zip (one per skill)
+python3 scripts/package_antigravity_plugin.py
+# dist/biocartoon-antigravity-VERSION.zip (standalone Antigravity plugin bundle)
 ```
 
 Each channel updates differently. The hosted server's tools, instructions and gallery reach every
@@ -384,7 +406,7 @@ and must run from PowerShell or cmd: Git Bash's own `link` command shadows the M
 - `biocartoon app CMD [JSON]`: drive the running desktop editor (editor's build only) --- requires the desktop app
 - `biocartoon mcp`: serve the same tools, and artwork submission, over MCP for AI assistants (e.g., `claude mcp add biocartoon -- biocartoon mcp`); see [AI assistants](#ai-assistants)
     - `--http`: over Streamable HTTP at `http://ADDR/mcp` instead of stdin/stdout, for remote clients (`--listen ADDR`, default `127.0.0.1:8080`, or `0.0.0.0:$PORT` when `PORT` is set; `--threads N`)
-- `biocartoon install-skills`: install the agent skills for Claude Code (`~/.claude/skills`), `--agent codex`, or `--dest DIR` (`--list`, `--uninstall`, `--overwrite`)
+- `biocartoon install-skills`: install the agent skills for Claude Code (`~/.claude/skills`), `--agent codex`, `--agent antigravity`, or `--dest DIR` (`--list`, `--uninstall`, `--overwrite`)
 - `biocartoon --version`: the program's version, and when the local catalog was published and downloaded
 - `biocartoon --sources`: list icon sources for `biocartoon search --source S`
 - `biocartoon --categories`: list icon categories for `biocartoon search --category C`
@@ -533,7 +555,8 @@ worker/                   Cloudflare Workers (TypeScript) for community contribu
   test/                   unit tests (`npm test`)
 .github/workflows/        CI tests and the PyPI release
 .claude-plugin/           Claude plugin and marketplace (the skills)
-.codex-plugin/, .agents/  the same for Codex
+.codex-plugin/, .agents/  Codex plugin and marketplace, plus Antigravity contributor skill discovery
+.antigravity-plugin/      Antigravity plugin manifest and pre-install README (with mcp_config.json)
 ```
 
 ## Database Structure

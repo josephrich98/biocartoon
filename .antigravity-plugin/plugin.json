@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "biocartoon",
+  "displayName": "BioCartoon",
+  "version": "1.1.1",
+  "description": "Search open-licensed scientific illustrations, compose editable biology figures with labels and arrows, download PNG/SVG files with credits, and submit artwork.",
+  "logo": "brand/logo.svg",
+  "skills": "./catalog/skills",
+  "suggestedPrompts": [
+    "Search BioCartoon for CC0 illustrations of mitochondria and show their credits.",
+    "Make a figure of CAR-T cells killing a tumor cell, drawing any icons the library lacks.",
+    "Draw a ribosome icon in BioCartoon style and submit it to the shared library."
+  ],
+  "author": {
+    "name": "Joseph Rich",
+    "url": "https://github.com/josephrich98"
+  },
+  "homepage": "https://www.biocartoon.com",
+  "repository": "https://github.com/josephrich98/biocartoon",
+  "license": "BSD-2-Clause",
+  "keywords": [
+    "biology",
+    "illustration",
+    "icons",
+    "scientific figures",
+    "mcp"
+  ]
+}

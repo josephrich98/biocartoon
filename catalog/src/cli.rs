@@ -136,12 +136,15 @@ pub fn command_summary(extra: &[&str]) -> String {
 /// The usage text's ASSISTANTS section.
 const ASSISTANTS: &str = "  mcp                       serve the catalog and submission tools over MCP on stdin/stdout:
                               claude mcp add biocartoon -- biocartoon mcp
+                              agy mcp add biocartoon -- biocartoon mcp
       --http                over Streamable HTTP instead, at http://ADDR/mcp, for remote clients
       --listen ADDR         where (default 127.0.0.1:8080; 0.0.0.0:$PORT when PORT is set)
       --threads N           requests served at once (default 4)
   install-skills            install the agent skills (biocartoon-find-icons, biocartoon-create-icon,
-                            biocartoon-upload)
-      --agent claude|codex  for Claude Code (~/.claude/skills; default) or Codex (~/.codex/skills)
+                            biocartoon-make-figure, biocartoon-upload)
+      --agent claude|codex|antigravity
+                            for Claude Code (~/.claude/skills; default), Codex (~/.codex/skills),
+                            or Antigravity (~/.gemini/config/skills; alias: agy)
       --dest DIR            into DIR instead (any other agent's skills folder)
       --list  --uninstall  --overwrite
 ";
